@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AGNSS | Fidelity Orbitals</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00FF88;
+            --bg: #000000;
+            --surface: #121212;
+            --text: #FFFFFF;
+            --text-dim: #A0A0A0;
+            --accent: #00FFFF;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            background-color: var(--bg); 
+            color: var(--text); 
+            font-family: 'Inter', sans-serif; 
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Ambient Orbital Background */
+        .ambient-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 50% 50%, #1a1a1a 0%, #000 70%);
+            overflow: hidden;
+        }
+
+        .orbit {
+            position: absolute;
+            border: 1px solid rgba(0, 255, 136, 0.1);
+            border-radius: 50%;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            animation: spin linear infinite;
+        }
+
+        @keyframes spin { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg); } }
+
+        /* Navigation */
+        nav {
+            padding: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo { font-weight: 800; font-size: 1.5rem; letter-spacing: -1px; color: var(--primary); }
+        .dev-name { font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; color: var(--text-dim); }
+
+        /* Hero Section */
+        .hero {
+            height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 1rem;
+        }
+
+        h1 { font-size: clamp(3rem, 10vw, 5rem); font-weight: 800; line-height: 1; margin-bottom: 1.5rem; }
+        .hero p { font-size: 1.25rem; color: var(--text-dim); max-width: 600px; margin-bottom: 2.5rem; }
+
+        .btn {
+            background-color: var(--primary);
+            color: black;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+        }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 0 40px rgba(0, 255, 136, 0.5); }
+
+        /* Features Grid */
+        .features {
+            max-width: 1100px;
+            margin: 5rem auto;
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--surface);
+            padding: 2.5rem;
+            border-radius: 24px;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: border 0.3s ease;
+        }
+        .card:hover { border-color: var(--primary); }
+        .card h3 { color: var(--primary); margin-bottom: 1rem; font-size: 1.5rem; }
+        .card p { color: var(--text-dim); }
+
+        /* Technical Specs */
+        .specs {
+            background-color: #080808;
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+
+        .mono { font-family: 'JetBrains Mono', monospace; color: var(--accent); font-size: 0.9rem; margin-bottom: 1rem; display: block;}
+
+        footer {
+            padding: 4rem 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .badge {
+            background: rgba(0, 255, 136, 0.1);
+            color: var(--primary);
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-bg" id="ambient"></div>
+
+    <nav>
+        <div class="logo">AGNSS</div>
+        <div class="dev-name">Fidelity Orbitals</div>
+    </nav>
+
+    <section class="hero">
+        <span class="badge">Precision Navigation</span>
+        <h1>Visualize the <br>Invisible Sky.</h1>
+        <p>A professional-grade GNSS diagnostic tool featuring real-time 3D orbital tracking, AR visualization, and multi-frequency signal analysis.</p>
+        <a href="#" class="btn">Get it on Google Play</a>
+    </section>
+
+    <section class="features">
+        <div class="card">
+            <h3>3D Globe Engine</h3>
+            <p>Interactive geocentric visualization of GPS, Galileo, BeiDou, and GLONASS constellations with live cloud syncing.</p>
+        </div>
+        <div class="card">
+            <h3>AR Spatial Overlay</h3>
+            <p>Point your device at the sky to see satellites in their true position. Identify physical obstructions instantly.</p>
+        </div>
+        <div class="card">
+            <h3>Signal Fidelity</h3>
+            <p>Deep-dive into carrier frequency data (L1, L5, E5a). Monitor signal history and multipath interference.</p>
+        </div>
+    </section>
+
+    <section class="specs">
+        <h2>Built for Technical Authority.</h2>
+        <p style="color: var(--text-dim); max-width: 700px; margin: 2rem auto;">
+            Designed for surveyors, engineers, and aerospace enthusiasts. AGNSS provides high-fidelity telemetry directly from your device's GNSS chipset.
+        </p>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Fidelity Orbital Systems. All rights reserved.</p>
+        <p style="font-size: 0.8rem; color: var(--text-dim); margin-top: 1rem;">Privacy Focused. Precision Driven.</p>
+    </footer>
+
+    <script>
+        // Create dynamic orbital rings
+        const bg = document.getElementById('ambient');
+        for(let i = 0; i < 5; i++) {
+            const orbit = document.createElement('div');
+            orbit.className = 'orbit';
+            const size = 300 + (i * 250);
+            orbit.style.width = size + 'px';
+            orbit.style.height = size + 'px';
+            orbit.style.animationDuration = (20 + (i * 15)) + 's';
+            bg.appendChild(orbit);
+        }
+    </script>
+</body>
+</html>
